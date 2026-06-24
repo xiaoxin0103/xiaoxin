@@ -1,10 +1,10 @@
 const GITHUB_CLIENT_ID = 'Ov23liv3Bw0oWOjkPpwZ';
 function getRedirectUri(): string {
-  if (typeof window !== 'undefined' && window.location.origin) {
+  if (typeof window !== 'undefined' && window.location.origin && window.location.origin !== 'null') {
     return `${window.location.origin}/callback`;
   }
-  // 本地开发默认值
-  return 'http://localhost:3000/callback';
+  // 生产环境
+  return 'https://xiaoxin-ayw.pages.dev/callback';
 }
 
 export interface User {
